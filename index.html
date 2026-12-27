@@ -27,7 +27,11 @@ h3{font-size:21px;line-height:1.4;font-weight:700}
 small,.note{font-size:14.5px;color:var(--soft)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.mo .rv{opacity:0;transform:translateY(44px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*110ms)}
+.mo .rv.on{opacity:1;transform:none}
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('mo')</script>
 </head>
 <body>
 <style>
@@ -45,6 +49,9 @@ header .btn{min-height:44px;padding:6px 20px;font-size:16px;flex:none}
 .hero .sub{font-size:clamp(18px,2vw,22px);font-weight:500;margin:18px 0 8px}
 .hero .go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
 .hero img{width:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000),linear-gradient(#0000,#000 9%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000),linear-gradient(#0000,#000 9%);mask-composite:intersect}
+.mo .hero .txt>*{animation:up 1.7s cubic-bezier(.2,.7,.2,1) both}.mo .hero .txt>:nth-child(2){animation-delay:.3s}.mo .hero .txt>:nth-child(3){animation-delay:.55s}.mo .hero .txt>:nth-child(4){animation-delay:.8s}.mo .hero .txt>:nth-child(5){animation-delay:1.05s}
+.mo .hero .shot{animation:grow 2.4s .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(36px)}}@keyframes grow{from{opacity:0;transform:scale(1.18) translateY(30px)}}
 @media(max-width:760px){.hero .two{grid-template-columns:minmax(0,1fr);gap:0}.hero .txt{padding-bottom:0}}
 </style>
 <header><div class="in">
@@ -59,7 +66,7 @@ header .btn{min-height:44px;padding:6px 20px;font-size:16px;flex:none}
 <p>安坐裝在家裡現有的馬桶上。長輩如廁後按一下按鈕，健康變化就記進 App，在外地的你也看得見。</p>
 <div class="go"><button class="btn" data-open="預購">立即預購</button><button class="btn alt" data-open="洽詢">洽詢方案</button></div>
 <p class="note">本網站是淡江大學「智慧商務」課程的期末作業，安坐是提案品牌，沒有實際販售。安坐不是醫療器材，不提供診斷。</p></div>
-<img src="p10.jpg" width="1240" height="522" alt="安坐智慧便座與手機 App 連線的主視覺插畫">
+<div class="shot"><img id="hs" src="p10.jpg" width="1240" height="522" alt="安坐智慧便座與手機 App 連線的主視覺插畫"></div>
 </div></section>
 
 <style>
@@ -72,12 +79,12 @@ header .btn{min-height:44px;padding:6px 20px;font-size:16px;flex:none}
 .ticks b{display:block}
 </style>
 <section class="band" id="product"><div class="in">
-<div class="two"><div><h2>不用換馬桶，換上便座就好</h2>
+<div class="two"><div><h2 class="rv">不用換馬桶，換上便座就好</h2>
 <p class="lead">安坐是外掛式智慧便座，不必敲磚重裝。每個功能都做成獨立模組，壞了哪個就換哪個。</p>
-<ul class="ticks"><li><b>一鍵啟動</b>一顆實體按鈕，不用拿手機，也不用學 App。</li><li><b>分區按鈕</b>爸爸、媽媽各按各的，紀錄不會混在一起；訪客可以只沖水。</li><li><b>零相機</b>只用光學感測讀取顏色變化，不拍照、不錄影。</li><li><b>模組可拆換</b>感測模組可以單獨拆下清潔或換新。</li></ul></div>
-<div class="pic"><img src="p3.jpg" width="1500" height="844" alt="安坐智慧便座與 App 雙向同步"></div></div>
-<h2 style="margin-top:clamp(56px,7vw,92px)">為放心不下爸媽的你設計</h2>
-<div class="who"><div><b>買的人</b><p>35–55 歲的三明治世代子女。工作忙，無法天天陪在爸媽身邊，願意為安心付費。</p></div><div><b>用的人</b><p>65 歲以上長輩，以及需要長期留意身體變化的慢性病患者。操作要簡單，結果要好懂。</p></div><div><b>機構客戶</b><p>長照中心、養生村與產後護理之家，希望減輕巡房與人工紀錄的負擔。</p></div></div>
+<ul class="ticks rv" style="--i:1"><li><b>一鍵啟動</b>一顆實體按鈕，不用拿手機，也不用學 App。</li><li><b>分區按鈕</b>爸爸、媽媽各按各的，紀錄不會混在一起；訪客可以只沖水。</li><li><b>零相機</b>只用光學感測讀取顏色變化，不拍照、不錄影。</li><li><b>模組可拆換</b>感測模組可以單獨拆下清潔或換新。</li></ul></div>
+<div class="pic rv"><img src="p3.jpg" width="1500" height="844" alt="安坐智慧便座與 App 雙向同步"></div></div>
+<h2 class="rv" style="margin-top:clamp(56px,7vw,92px)">為放心不下爸媽的你設計</h2>
+<div class="who"><div class="rv"><b>買的人</b><p>35–55 歲的三明治世代子女。工作忙，無法天天陪在爸媽身邊，願意為安心付費。</p></div><div class="rv" style="--i:1"><b>用的人</b><p>65 歲以上長輩，以及需要長期留意身體變化的慢性病患者。操作要簡單，結果要好懂。</p></div><div class="rv" style="--i:2"><b>機構客戶</b><p>長照中心、養生村與產後護理之家，希望減輕巡房與人工紀錄的負擔。</p></div></div>
 </div></section>
 
 <style>
@@ -85,39 +92,98 @@ header .btn{min-height:44px;padding:6px 20px;font-size:16px;flex:none}
 .fg figure{background:#fff;border-radius:20px;overflow:hidden}.fg img{aspect-ratio:16/10;object-fit:cover;width:100%}.fg figcaption{padding:20px 24px 26px}
 @media(max-width:760px){.fg{grid-template-columns:1fr}}
 .flow{background:var(--navy);color:#fff}.flow .lead{color:#cfe6f3}
-.flow ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:40px}
-.flow li{background:#0b5688;border-radius:16px;padding:20px;position:relative}
 .flow li b{display:block;font-size:26px;line-height:1.3;color:#8ff0ea}
 .flow li p{font-size:15.5px;line-height:1.65;margin-top:6px}
-.flow li:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:10px solid var(--teal);z-index:1}
-@media(max-width:860px){.flow ol{grid-template-columns:1fr;gap:16px}.flow li:not(:last-child)::after{right:auto;left:28px;top:100%;margin:0;border:8px solid transparent;border-top:10px solid var(--teal)}}
 </style>
-<section class="band feat" id="feature"><div class="in"><h2>按一下，剩下的交給安坐</h2>
-<div class="fg"><figure><img src="p4.jpg" alt="手按下便座旁的實體按鈕"><figcaption><h3>健康監測</h3>長輩如廁後輕按按鈕，系統規劃自動投錠、關蓋、感測與沖水。</figcaption></figure>
-<figure><img src="p5.jpg" alt="投錠、光學感測、上傳三步驟"><figcaption><h3>感測分析</h3>檢測錠遇水後變色，光學感測器讀取顏色，全程不碰排泄物。</figcaption></figure>
-<figure><img src="p6.jpg" alt="App 健康趨勢圖表"><figcaption><h3>自動記錄</h3>每次結果自動存進 App，累積成看得懂的長期趨勢。</figcaption></figure></div></div></section>
+<section class="band feat" id="feature"><div class="in"><h2 class="rv">按一下，剩下的交給安坐</h2>
+<div class="fg"><figure class="rv" style="--i:0"><img src="p4.jpg" alt="手按下便座旁的實體按鈕"><figcaption><h3>健康監測</h3>長輩如廁後輕按按鈕，系統規劃自動投錠、關蓋、感測與沖水。</figcaption></figure>
+<figure class="rv" style="--i:1"><img src="p5.jpg" alt="投錠、光學感測、上傳三步驟"><figcaption><h3>感測分析</h3>檢測錠遇水後變色，光學感測器讀取顏色，全程不碰排泄物。</figcaption></figure>
+<figure class="rv" style="--i:2"><img src="p6.jpg" alt="App 健康趨勢圖表"><figcaption><h3>自動記錄</h3>每次結果自動存進 App，累積成看得懂的長期趨勢。</figcaption></figure></div></div></section>
 
-<section class="band flow" id="flow"><div class="in"><h2>從如廁到提醒，五步完成</h2><p class="lead">長輩只需要做第一步。</p>
-<ol><li><b>如廁</b><p>照平常習慣使用，結束後按一下按鈕。</p></li><li><b>偵測</b><p>投入檢測錠，光學感測器讀取顏色。</p></li><li><b>傳輸</b><p>透過家中 Wi-Fi 把結果傳上雲端。</p></li><li><b>分析</b><p>和自己過去的紀錄比較，看長期變化。</p></li><li><b>提醒</b><p>趨勢值得留意時，通知本人與授權的家人。</p></li></ol></div></section>
+<section class="flow" id="flow" aria-label="從如廁到提醒的五個步驟">
+<style>
+.flow{padding:0}
+.pin{padding:clamp(48px,7vw,80px) max(5vw,18px);display:grid;gap:24px}
+.pin .hd{max-width:1180px;width:100%;margin:auto}
+#cam{width:100%;height:min(62vh,560px);display:block}
+.steps{list-style:none;display:grid;gap:14px;max-width:1180px;width:100%;margin:auto}
+.flow .steps li{background:none;padding:0;border-radius:0}.flow .steps li::after{content:none!important}
+.steps b{font-size:clamp(28px,3.6vw,46px)!important;font-weight:900;color:#fff!important}
+.steps p{font-size:clamp(17px,1.7vw,20px)!important;color:#cfe6f3}
+.dots{display:none}
+.mo .flow{height:560vh}
+.mo .pin{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:block;overflow:hidden}
+.mo .pin .hd{position:absolute;inset:max(96px,13svh) max(5vw,18px) auto;margin:0;width:auto;max-width:none;z-index:2;pointer-events:none}
+.mo #cam{position:absolute;inset:0;height:100%}
+.mo .pin::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#06447100,#064471 72%);pointer-events:none}
+.mo .steps,.mo .dots{z-index:2}
+.mo .steps{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:max(9svh,54px);width:auto;max-width:30em;margin:0;display:block}
+.mo .steps li{position:absolute;bottom:0;left:0;opacity:0}
+.mo .dots{display:grid;gap:10px;position:absolute;right:max(2.2vw,12px);top:50%;transform:translateY(-50%)}
+.dots i{width:8px;height:26px;border-radius:9px;background:#ffffff38;overflow:hidden;position:relative}.dots i::after{content:"";position:absolute;inset:0;background:#8ff0ea;transform:scaleY(var(--f,0));transform-origin:top}
+@media(max-width:760px){.mo .flow{height:480vh}html.mo .pin .hd{top:134px}.mo .steps{bottom:44px;right:44px}}
+</style>
+<div class="pin"><div class="hd" id="fh"><h2>從如廁到提醒，五步完成</h2><p class="lead">長輩只需要按一下。</p></div>
+<svg id="cam" viewBox="0 0 1200 640" role="img" aria-label="按下按鈕、投錠感測、上傳雲端、分析趨勢，最後在手機收到提醒的動畫">
+<defs><radialGradient id="g1"><stop offset="0" stop-color="#1bbdbb" stop-opacity=".55"/><stop offset="1" stop-color="#1bbdbb" stop-opacity="0"/></radialGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d3e6ef"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff0ea" stop-opacity=".85"/><stop offset="1" stop-color="#8ff0ea" stop-opacity="0"/></linearGradient>
+<clipPath id="bowl"><ellipse cx="430" cy="420" rx="112" ry="37"/></clipPath><clipPath id="scr"><rect x="884" y="132" width="212" height="396" rx="24"/></clipPath></defs>
+<circle cx="430" cy="400" r="330" fill="url(#g1)" opacity=".55"/><circle cx="990" cy="330" r="300" fill="url(#g1)" opacity=".5"/>
+<ellipse cx="430" cy="562" rx="250" ry="24" fill="#03294a" opacity=".6"/>
+<g id="btn"><circle id="rip" cx="150" cy="250" r="44" fill="none" stroke="#8ff0ea" stroke-width="4" opacity="0"/><circle cx="150" cy="250" r="48" fill="#03365a"/><circle cx="150" cy="246" r="46" fill="url(#g2)"/><g id="cap"><circle cx="150" cy="244" r="34" fill="#fff" stroke="#b7d3e0" stroke-width="2"/><circle id="led" cx="150" cy="244" r="27" fill="none" stroke="#9fc3d2" stroke-width="6"/><path d="M150 232v11M141 237a12 12 0 1 0 18 0" fill="none" stroke="#064471" stroke-width="3.6" stroke-linecap="round"/></g>
+<text x="150" y="330" text-anchor="middle" font-size="20" font-weight="700" fill="#cfe6f3">爸爸</text></g>
+<g id="seat"><path d="M286 372C262 250 300 150 430 150S598 250 574 372Z" fill="url(#g2)"/><path d="M314 366C296 262 326 180 430 180S564 262 546 366Z" fill="#e8f4f8"/>
+<path d="M250 420c0 76 60 134 180 134s180-58 180-134Z" fill="#c3dbe7"/><path d="M250 420c0 58 62 100 180 100s180-42 180-100Z" fill="url(#g2)"/>
+<ellipse cx="430" cy="420" rx="180" ry="66" fill="#fff"/><ellipse cx="430" cy="420" rx="126" ry="43" fill="none" stroke="#1bbdbb" stroke-width="7"/>
+<ellipse cx="430" cy="420" rx="112" ry="37" fill="#0a5c97"/>
+<g clip-path="url(#bowl)"><ellipse id="water" cx="430" cy="438" rx="104" ry="30" fill="#7fc4dc"/><g id="bub" fill="#fff"></g><path id="beam" d="M-26-40h52l24 90h-100z" fill="url(#g3)" opacity="0"/></g>
+<rect x="572" y="398" width="60" height="64" rx="14" fill="#fff" stroke="#b7d3e0" stroke-width="2"/><circle id="sl" cx="602" cy="430" r="9" fill="#9fc3d2"/>
+<g id="tab" opacity="0"><ellipse cx="430" cy="0" rx="17" ry="7" fill="#d8efd0"/><ellipse cx="430" cy="-4" rx="17" ry="7" fill="#fff"/></g></g>
+<path id="way" d="M602 424C640 250 660 150 740 150S830 270 884 300" fill="none" stroke="#8ff0ea" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 15" opacity="0"/>
+<g id="cloud" opacity=".25"><path d="M690 176a34 34 0 0 1 6-67 46 46 0 0 1 86-8 38 38 0 0 1 8 75Z" fill="#fff"/><path d="M718 142h12l7-14 10 26 7-12h12" fill="none" stroke="#1bbdbb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="pk" opacity="0"><circle r="20" fill="#8ff0ea" opacity=".3"/><circle r="9" fill="#fff"/></g>
+<g id="ph"><rect x="872" y="120" width="236" height="420" rx="36" fill="#03294a"/><rect x="884" y="132" width="212" height="396" rx="24" fill="#eff6fc"/><g clip-path="url(#scr)">
+<rect x="884" y="132" width="212" height="70" fill="#064471"/><text x="904" y="176" font-size="21" font-weight="700" fill="#fff">爸爸的健康紀錄</text>
+<rect x="900" y="220" width="180" height="170" rx="16" fill="#fff"/><text x="916" y="250" font-size="16" fill="#41617a">近 30 天趨勢</text>
+<g stroke="#dbe8f0" stroke-width="2"><path d="M916 280h148M916 315h148M916 350h148"/></g>
+<path id="line" d="M918 338l20-12 20 8 20-22 20 6 20-14 20-6 22-26" pathLength="1" fill="none" stroke="#1bbdbb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><circle id="end" cx="1060" cy="272" r="0" fill="#56ae34"/>
+<g id="rows" fill="#cfe0eb"><rect x="900" y="408" width="180" height="42" rx="12" fill="#fff"/><rect x="916" y="424" width="90" height="10" rx="5"/><rect x="900" y="460" width="180" height="42" rx="12" fill="#fff"/><rect x="916" y="476" width="120" height="10" rx="5"/></g></g></g>
+<g id="note" opacity="0"><rect x="836" y="150" width="308" height="104" rx="22" fill="#fff"/><circle cx="878" cy="202" r="24" fill="#1bbdbb"/><path d="M866 210c4-3 4-8 4-12a8 8 0 0 1 16 0c0 4 0 9 4 12zM874 215a4 4 0 0 0 8 0" fill="#fff"/><text x="916" y="194" font-size="19" font-weight="700" fill="#064471">和平常不太一樣</text><text x="916" y="222" font-size="16.5" fill="#41617a">留意一下爸爸的狀況</text></g>
+</svg>
+<ol class="steps" id="st"><li><b>如廁</b><p>照平常習慣使用，結束後按一下按鈕。</p></li><li><b>偵測</b><p>投入檢測錠，光學感測器讀取顏色，沒有鏡頭。</p></li><li><b>傳輸</b><p>透過家中 Wi-Fi 把結果傳上雲端。</p></li><li><b>分析</b><p>和自己過去的紀錄比較，看長期變化。</p></li><li><b>提醒</b><p>趨勢值得留意時，通知本人與授權的家人。</p></li></ol>
+<div class="dots" id="dt5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></section>
+
+<style>.say{padding:clamp(80px,15vw,190px) max(5vw,18px)}.say p{max-width:1080px;margin:auto;font-size:clamp(34px,6.4vw,82px);line-height:1.3;font-weight:900;color:var(--navy)}.say span{display:inline-block}.mo .say span{opacity:.13}</style>
+<section class="say" id="say"><p>爸媽的健康，不該只靠一句「我很好」。</p></section>
+
 
 <style>
 .vid .film{display:grid;place-content:center;gap:10px;text-align:center;color:#fff;text-decoration:none;font-size:20px}.vid .film b{font-size:clamp(28px,4vw,44px)}
 .vid .film{width:100%;aspect-ratio:16/9;border-radius:20px;background:var(--navy);margin-top:32px}
 .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:20px;margin-top:32px;background:var(--navy)}
+.vid #filmbox{will-change:transform}
 .vid .cap{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px}
 a{color:#0a5c97}
 .rec{background:#eff8ea}.rec .logo{width:min(260px,70%);margin-bottom:22px}
 </style>
-<section class="band vid" id="video"><div class="in"><h2>爸媽說的「我很好」，你聽得懂嗎？</h2>
-<a id="film" class="film" href="https://youtu.be/MFP9Tg63Pqk" target="_blank" rel="noopener"><b>《我很好》</b><span>在 YouTube 觀看影片</span></a>
+<section class="band vid" id="video"><div class="in"><h2 class="rv">爸媽說的「我很好」，你聽得懂嗎？</h2>
+<div id="filmbox"><a id="film" class="film" href="https://youtu.be/MFP9Tg63Pqk" target="_blank" rel="noopener"><b>《我很好》</b><span>在 YouTube 觀看影片</span></a></div>
 <p class="cap note"><span>安坐形象廣告《我很好》，1 分 44 秒，含中文字幕</span><a href="https://youtu.be/MFP9Tg63Pqk" target="_blank" rel="noopener">在 YouTube 觀看</a><span>畫面為概念示意</span></p></div></section>
 
-<section class="band" id="app" style="padding-top:0"><div class="in two"><div class="pic"><img src="p2.jpg" width="1500" height="844" alt="子女在辦公室用手機查看，爸媽在家中客廳"></div>
-<div><h2>爸媽坐下的那一刻，<br>你就安心了</h2><ul class="ticks"><li><b>健康趨勢圖</b>看長期變化，不用每天研究數字。</li><li><b>異常提醒</b>用燈號說明，不寫嚇人的字眼，只建議下一步該怎麼做。</li><li><b>遠距查看</b>由長輩決定要不要分享、分享給誰。</li></ul></div></div></section>
+<section class="band" id="app" style="padding-top:0"><div class="in two"><div class="pic rv"><img src="p2.jpg" width="1500" height="844" alt="子女在辦公室用手機查看，爸媽在家中客廳"></div>
+<div><h2 class="rv">爸媽坐下的那一刻，<br>你就安心了</h2><ul class="ticks rv" style="--i:1"><li><b>健康趨勢圖</b>看長期變化，不用每天研究數字。</li><li><b>異常提醒</b>用燈號說明，不寫嚇人的字眼，只建議下一步該怎麼做。</li><li><b>遠距查看</b>由長輩決定要不要分享、分享給誰。</li></ul></div></div></section>
 
-<section class="band rec" id="recare"><div class="in two"><div><img class="logo" src="recare.png" alt="循護 ReCare"><h2>壞了不用整台換，<br>換模組就好</h2>
-<ul class="ticks"><li><b>模組換新</b>感測器等易受潮零件老化時，單獨更換。</li><li><b>定期保養</b>專業技師每年到府清潔與檢查。</li><li><b>回收翻新</b>換下的模組由原廠消毒、翻新再利用，減少電子垃圾。</li></ul></div>
-<div class="pic"><img src="p9.jpg" width="1500" height="844" alt="模組更換、保養與回收翻新的循環"></div></div></section>
+<section class="band rec" id="recare"><div class="in two"><div><img class="logo" src="recare.png" alt="循護 ReCare"><h2 class="rv">壞了不用整台換，<br>換模組就好</h2>
+<ul class="ticks rv" style="--i:1"><li><b>模組換新</b>感測器等易受潮零件老化時，單獨更換。</li><li><b>定期保養</b>專業技師每年到府清潔與檢查。</li><li><b>回收翻新</b>換下的模組由原廠消毒、翻新再利用，減少電子垃圾。</li></ul></div>
+<div id="ex"><style>#ex svg{width:100%;display:block;overflow:visible}#ex text{font-size:23px;font-weight:700;fill:#0b3352}</style>
+<svg viewBox="0 0 640 640" role="img" aria-label="便座由上蓋、座圈、感測模組、投錠模組與底座組成，感測模組可以單獨換新">
+<defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e8ef"/></linearGradient></defs>
+<g class="m" data-y="250"><path d="M110 330v20c0 40 80 64 170 64s170-24 170-64v-20z" fill="#b9d3df"/><ellipse cx="280" cy="330" rx="170" ry="58" fill="url(#m1)"/><ellipse cx="280" cy="330" rx="104" ry="32" fill="#9dbdcc"/><text x="480" y="352">底座</text></g>
+<g class="m" data-y="128"><path d="M180 322v24l100 26 100-26v-24z" fill="#4a962c"/><path d="M280 296l100 26-100 26-100-26z" fill="#7cc95d"/><ellipse cx="280" cy="322" rx="30" ry="8" fill="#fff"/><text x="480" y="340">投錠模組</text></g>
+<g class="m" data-y="20"><g id="old"><path d="M180 322v24l100 26 100-26v-24z" fill="#8fa5b1"/><path d="M280 296l100 26-100 26-100-26z" fill="#b8c8d1"/><ellipse cx="280" cy="322" rx="22" ry="6" fill="#7b919d"/></g><g id="new" opacity="0"><path d="M180 322v24l100 26 100-26v-24z" fill="#0f9a98"/><path d="M280 296l100 26-100 26-100-26z" fill="#1bbdbb"/><ellipse cx="280" cy="322" rx="22" ry="6" fill="#e6fffd"/></g><text x="480" y="340">感測模組</text></g>
+<g class="m" data-y="-108"><path d="M110 330v16c0 40 80 62 170 62s170-22 170-62v-16z" fill="#c5dbe5"/><path d="M110 330a170 58 0 1 0 340 0a170 58 0 1 0-340 0zm62 0a108 33 0 1 1 216 0a108 33 0 1 1-216 0z" fill="url(#m1)" fill-rule="evenodd"/><ellipse cx="280" cy="330" rx="114" ry="36" fill="none" stroke="#1bbdbb" stroke-width="6"/><text x="480" y="345">座圈</text></g>
+<g class="m" data-y="-226"><path d="M110 330v10c0 38 80 60 170 60s170-22 170-60v-10z" fill="#c5dbe5"/><ellipse cx="280" cy="330" rx="170" ry="58" fill="url(#m1)"/><ellipse cx="280" cy="326" rx="130" ry="40" fill="#fff"/><text x="480" y="340">上蓋</text></g></svg></div></div></section>
 
 <style>
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:38px}
@@ -132,11 +198,11 @@ a{color:#0a5c97}
 .buy ol{padding-left:1.4em;margin-top:10px}.buy li{padding:4px 0}.buy dl{margin-top:10px}.buy dl div{display:grid;grid-template-columns:7.5em 1fr;padding:9px 0;border-bottom:1px solid #d5e5ef}.buy dt{font-weight:700}
 @media(max-width:760px){.buy{grid-template-columns:1fr}}
 </style>
-<section class="band" id="price"><div class="in"><h2>三種方案，依需要選</h2><p class="lead">以下為提案階段的規劃售價，實際價格以上市公告為準。</p>
+<section class="band" id="price"><div class="in"><h2 class="rv">三種方案，依需要選</h2><p class="lead">以下為提案階段的規劃售價，實際價格以上市公告為準。</p>
 <div class="plans">
-<div class="plan"><h3>硬體買斷</h3><p class="for">給想一次付清的家庭</p><p class="amt">NT$12,800</p><ul><li>安坐智慧便座一台</li><li>到府基本安裝</li><li>App 免費版：當日紀錄</li><li>一年保固</li></ul><button class="btn" data-open="預購" data-plan="硬體買斷">預購便座</button></div>
-<div class="plan main"><h3>SmartCare+ 訂閱</h3><p class="for">給想長期安心的家庭，搭配便座使用</p><p class="amt">NT$299 <span>／月</span></p><ul><li>模組老化或損壞換新</li><li>每年一次到府保養</li><li>長期趨勢圖與家屬提醒</li><li>舊模組回收翻新</li></ul><button class="btn" data-open="預購" data-plan="便座＋SmartCare+">便座加訂閱一起預購</button></div>
-<div class="plan"><h3>B2B 租賃</h3><p class="for">給長照中心、養生村等機構</p><p class="amt">NT$690 <span>／台／月</span></p><ul><li>免買斷，按月付租金</li><li>含保養與模組更換</li><li>多床位集中管理</li><li>依導入台數報價</li></ul><button class="btn" data-open="洽詢" data-plan="B2B 租賃">洽詢機構方案</button></div></div>
+<div class="plan rv"><h3>硬體買斷</h3><p class="for">給想一次付清的家庭</p><p class="amt">NT$12,800</p><ul><li>安坐智慧便座一台</li><li>到府基本安裝</li><li>App 免費版：當日紀錄</li><li>一年保固</li></ul><button class="btn" data-open="預購" data-plan="硬體買斷">預購便座</button></div>
+<div class="plan main rv" style="--i:1"><h3>SmartCare+ 訂閱</h3><p class="for">給想長期安心的家庭，搭配便座使用</p><p class="amt">NT$299 <span>／月</span></p><ul><li>模組老化或損壞換新</li><li>每年一次到府保養</li><li>長期趨勢圖與家屬提醒</li><li>舊模組回收翻新</li></ul><button class="btn" data-open="預購" data-plan="便座＋SmartCare+">便座加訂閱一起預購</button></div>
+<div class="plan rv" style="--i:2"><h3>B2B 租賃</h3><p class="for">給長照中心、養生村等機構</p><p class="amt">NT$690 <span>／台／月</span></p><ul><li>免買斷，按月付租金</li><li>含保養與模組更換</li><li>多床位集中管理</li><li>依導入台數報價</li></ul><button class="btn" data-open="洽詢" data-plan="B2B 租賃">洽詢機構方案</button></div></div>
 <div class="buy"><div><h3>怎麼買</h3><ol><li>在官網選方案，填寫預購資料。</li><li>客服確認馬桶尺寸與插座位置。</li><li>付款並約定安裝日期。</li><li>技師到府安裝，教長輩按按鈕。</li><li>子女下載 App，由長輩同意後綁定。</li></ol></div>
 <div><h3>怎麼付</h3><dl><div><dt>信用卡</dt><dd>一次付清或分期，訂閱按月扣款</dd></div><div><dt>行動支付</dt><dd>LINE Pay、Apple Pay 等</dd></div><div><dt>安裝後付款</dt><dd>裝好、試用沒問題再付，適合長輩自己買</dd></div><div><dt>機構月結</dt><dd>B2B 簽約後匯款，開立發票</dd></div></dl></div></div>
 </div></section>
@@ -145,7 +211,7 @@ a{color:#0a5c97}
 .faq{background:var(--mist)}details{border-bottom:1px solid #c3d8e6;padding:6px 0}summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0}details p{padding:0 0 16px;max-width:46em}
 .cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 </style>
-<section class="band faq" id="faq"><div class="in"><h2>常見問題與聯絡</h2><div style="margin-top:22px">
+<section class="band faq" id="faq"><div class="in"><h2 class="rv">常見問題與聯絡</h2><div style="margin-top:22px">
 <details open><summary>安坐可以取代健康檢查嗎？</summary><p>不行。安坐不是醫療器材，只記錄日常趨勢並提醒留意。國健署的糞便潛血篩檢仍要照時間做，身體不舒服請直接就醫。</p></details>
 <details><summary>我家的馬桶裝得上嗎？</summary><p>安坐以相容多數現有馬桶為設計目標。造型特殊或年代較久的馬桶可能不適用，預購後會先確認尺寸再安排安裝。</p></details>
 <details><summary>一家人共用，資料會混在一起嗎？</summary><p>不會。每個人有自己的按鈕，紀錄分開存放。客人來訪時按純沖水，不檢測也不留紀錄。</p></details>
@@ -161,7 +227,7 @@ a{color:#0a5c97}
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:36px}@media(max-width:760px){.tools{grid-template-columns:1fr}}
 footer{background:var(--navy);color:#dcecf5;padding:36px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:15.5px}footer b{color:#fff}
 </style>
-<section class="band ai" id="ai"><div class="in"><h2>AI 協作說明</h2><p class="lead">AI 幫我們加快發想與製作，但定位、客群和收費方式由小組討論後決定。</p>
+<section class="band ai" id="ai"><div class="in"><h2 class="rv">AI 協作說明</h2><p class="lead">AI 幫我們加快發想與製作，但定位、客群和收費方式由小組討論後決定。</p>
 <table><thead><tr><th>項目</th><th>AI 的建議</th><th>我們的決定</th><th>原因</th></tr></thead><tbody>
 <tr><td>收費模式</td><td>賣拋棄式耗材賺回購</td><td class="d">修改</td><td>耗材會製造垃圾，而且大家更怕過保後維修貴，所以改成 SmartCare+ 養護訂閱。</td></tr>
 <tr><td>目標客群</td><td>現代家庭與年輕租屋族</td><td class="d">修改</td><td>範圍太廣、付費意願低。我們把買的人和用的人分開，鎖定照顧爸媽的子女。</td></tr>
@@ -175,6 +241,9 @@ footer{background:var(--navy);color:#dcecf5;padding:36px max(5vw,18px)}footer .i
 
 <style>
 dialog{border:0;border-radius:22px;padding:0;width:min(520px,calc(100vw - 28px));color:var(--ink);max-height:92dvh}dialog::backdrop{background:#04263fb8}
+.mo dialog[open]{animation:dlin .5s cubic-bezier(.2,.7,.2,1) both}.mo dialog[open]::backdrop{animation:fd .5s ease both}
+.mo dialog.out{animation:dlout .35s ease-in both}.mo dialog.out::backdrop{animation:fdo .35s ease-in both}.mo dialog .ok{animation:fd .5s ease both}
+@keyframes dlin{from{opacity:0;transform:translateY(32px) scale(.96)}}@keyframes dlout{to{opacity:0;transform:translateY(20px) scale(.97)}}@keyframes fd{from{opacity:0}}@keyframes fdo{to{opacity:0}}
 dialog form,dialog .ok{padding:26px 28px 30px;display:grid;gap:14px}
 label{display:grid;gap:4px;font-weight:700;font-size:15.5px}input,select,textarea{font-family:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1.5px solid #8fb0c5;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:46px}
 .row{display:flex;gap:10px;justify-content:space-between;align-items:center}.x{border:0;background:none;font-family:inherit;font-weight:700;font-size:16px;color:var(--navy);cursor:pointer;min-height:44px;padding:0 8px}
@@ -198,10 +267,51 @@ f.src='https://www.youtube-nocookie.com/embed/'+YT+'?rel=0';f.title='安坐形�
 const P={'硬體買斷':'NT$12,800','便座＋SmartCare+':'便座 NT$12,800，加上每月 NT$299','B2B 租賃':'每台每月 NT$690 起，由專人報價'};
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');
 if(o){mode=o.dataset.open;const q=mode==='洽詢';$('dt').textContent=q?'洽詢方案':'預購安坐';$('pay').hidden=q;$('ask').hidden=!q;$('send').textContent=q?'送出洽詢':'送出預購';if(o.dataset.plan)$('f-plan').value=o.dataset.plan;$('fm').hidden=false;$('ok').hidden=true;d.showModal()}
-if(e.target.closest('[data-close]')||e.target===d)d.close()});
+if(e.target.closest('[data-close]')||e.target===d)shut()});
+// 關閉時先淡出再收起
+let tm;const shut=()=>{if(!d.open||d.classList.contains('out'))return;if(!document.documentElement.classList.contains('mo'))return d.close();d.classList.add('out');tm=setTimeout(()=>d.close(),340)};
+d.addEventListener('cancel',e=>{e.preventDefault();shut()});d.addEventListener('close',()=>{clearTimeout(tm);d.classList.remove('out')});
 $('fm').addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),p=$('f-plan').value;
 $('okt').textContent=n+'，'+(mode==='洽詢'?'已收到你的洽詢':'預購完成');
 $('okp').textContent=mode==='洽詢'?`方案：${p}。客服會在一個工作天內回覆。`:`方案：${p}（${P[p]}）。付款方式：${$('f-pay').value}。下一步：客服聯絡你確認馬桶尺寸與安裝日期。`;
 $('fm').reset();$('fm').hidden=true;$('ok').hidden=false})}
+</script>
+<script>
+{// 捲動動畫：系統設定「減少動態」時不啟用，內容照常顯示
+const $=i=>document.getElementById(i),mo=document.documentElement.classList.contains('mo');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},seg=(p,a,b)=>ez((p-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t;
+const NS='http://www.w3.org/2000/svg',bub=$('bub'),way=$('way'),L=way.getTotalLength(),cam=$('cam'),flow=$('flow'),li=[...$('st').children],dots=[...$('dt5').children],ms=[...document.querySelectorAll('#ex .m')];
+const B=Array.from({length:14},(_,i)=>{const c=document.createElementNS(NS,'circle');bub.append(c);return{c,x:362+i*37%136,r:2+i*7%5,d:i*.37%1}});
+// 鏡頭：進度, 中心 x, 中心 y, 需要看到的寬, 高
+const K=[[0,600,340,1240,660],[.09,170,255,330,270],[.19,170,255,300,250],[.27,430,400,420,310],[.42,430,405,380,290],[.52,720,240,560,420],[.6,780,260,560,400],[.68,990,330,340,460],[.82,990,300,300,400],[.92,990,280,400,470],[1,990,290,430,500]];
+const camera=p=>{let i=K.findIndex(k=>k[0]>=p);i=Math.max(1,i<0?K.length-1:i);const a=K[i-1],b=K[i],t=ez((p-a[0])/(b[0]-a[0]));let[x,y,w,h]=[1,2,3,4].map(j=>mix(a[j],b[j],t));
+const W=cam.clientWidth,H=cam.clientHeight,sm=W<760,availH=H*(sm?.46:.6),availW=W*(sm?.9:.62),k=Math.min(availW/w,availH/h),vw=W/k,vh=H/k;
+cam.setAttribute('viewBox',`${x-vw*(sm?.5:mix(.5,.58,cl(p*10)))} ${y-vh*(sm?.47:.47)} ${vw} ${vh}`)};
+const scene=p=>{
+const pr=seg(p,.1,.15)-seg(p,.15,.19)*.6;$('cap').setAttribute('transform',`translate(0 ${pr*7})`);const lit=p>.14;$('led').setAttribute('stroke',lit?'#1bbdbb':'#9fc3d2');$('sl').setAttribute('fill',lit?'#1bbdbb':'#9fc3d2');
+const rp=cl((p-.14)/.07);$('rip').setAttribute('r',44+rp*70);$('rip').setAttribute('opacity',rp>0&&rp<1?1-rp:0);
+const f=cl((p-.23)/.07);$('tab').setAttribute('opacity',f>0&&p<.32?1-cl((p-.3)/.02):0);$('tab').setAttribute('transform',`translate(0 ${mix(250,436,f*f)})`);
+const dz=seg(p,.3,.4);$('water').setAttribute('fill',`rgb(${mix(127,86,dz)|0} ${mix(196,214,dz)|0} ${mix(220,160,dz)|0})`);
+B.forEach(b=>{const q=cl((p-.3-b.d*.05)/.07);b.c.setAttribute('cx',b.x);b.c.setAttribute('cy',mix(456,412,q));b.c.setAttribute('r',b.r);b.c.setAttribute('opacity',q>0&&q<1?Math.sin(q*Math.PI)*.9:0)});
+const bm=cl((p-.37)/.08);$('beam').setAttribute('transform',`translate(${mix(330,530,bm)} 420)`);$('beam').setAttribute('opacity',bm>0&&bm<1?Math.sin(bm*Math.PI):0);
+const fl=cl((p-.46)/.18),pt=way.getPointAtLength(L*ez(fl));$('pk').setAttribute('transform',`translate(${pt.x} ${pt.y})`);$('pk').setAttribute('opacity',fl>0&&fl<1?1:0);way.setAttribute('opacity',seg(p,.44,.5));$('cloud').setAttribute('opacity',mix(.25,1,seg(p,.5,.55)));
+const d=seg(p,.68,.8);$('line').setAttribute('stroke-dashoffset',1-d);$('end').setAttribute('r',seg(p,.79,.82)*8);
+const go2=mix(1,.08,seg(p,.6,.67));if(mo){$('seat').setAttribute('opacity',go2);$('btn').setAttribute('opacity',mix(1,0,seg(p,.44,.52)))}
+const n=seg(p,.85,.91);$('note').setAttribute('opacity',n);$('note').setAttribute('transform',`translate(0 ${mix(-50,0,n)})`)};
+const E=[[.07,.2],[.24,.43],[.46,.62],[.67,.82],[.86,1.1]];
+const text=p=>{$('fh').style.opacity=1-seg(p,.03,.07);li.forEach((e,i)=>{const[a,b]=E[i],o=seg(p,a-.02,a+.015)*(1-seg(p,b,b+.025));e.style.opacity=o;e.style.transform=`translateY(${(p<a+.015?1-o:o-1)*34}px)`;dots[i].style.setProperty('--f',cl((p-a)/(Math.min(b,1)-a)))})};
+const mod=t=>{const e=seg(t,.12,.52),o=seg(t,.56,.7),w=seg(t,.64,.82);ms.forEach(g=>{g.setAttribute('transform',`translate(0 ${g.dataset.y*e})`);g.querySelector('text').style.opacity=seg(t,.36,.52)});
+$('old').setAttribute('transform',`translate(${-300*o} 0)`);$('old').setAttribute('opacity',1-o);$('new').setAttribute('transform',`translate(${220*(1-w)} 0)`);$('new').setAttribute('opacity',w)};
+if(!mo){scene(1);mod(1);$('water').setAttribute('fill','#7fc4dc')}else{
+const sp=$('say').firstElementChild,ws=['爸媽的','健康，','不該','只靠','一句','「我','很好」。'];sp.setAttribute('aria-label',sp.textContent);sp.replaceChildren(...ws.map(t=>{const e=document.createElement('span');e.textContent=t;e.setAttribute('aria-hidden','true');return e}));const sy=[...sp.children];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -9% 0px'});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+let q=0,cur=-1;const frame=()=>{q=0;const H=innerHeight,fr=flow.getBoundingClientRect();let more=false;
+if(fr.top<H*1.2&&fr.bottom>-H*.2){const t=cl(-fr.top/(fr.height-H));if(cur<0)cur=t;cur+=(t-cur)*.16;if(Math.abs(t-cur)<.0004)cur=t;else more=true;camera(cur);scene(cur);text(cur)}else cur=-1;
+const hy=scrollY;if(hy<H*1.1)$('hs').style.transform=`scale(${1+hy/H*.16}) translateY(${hy*.05}px)`;
+const a=sp.getBoundingClientRect(),v=(H*.86-a.top)/(H*.5+a.height*.5);sy.forEach((e,i)=>e.style.opacity=mix(.13,1,ez(v*(sy.length+1)-i)));
+const fb=$('filmbox'),b=fb.parentElement.getBoundingClientRect();fb.style.transform=`scale(${mix(.8,1,ez((H-b.top)/(H*.75)))})`;
+const x=$('ex').getBoundingClientRect();if(x.top<H&&x.bottom>0)mod(cl((H-x.top)/(H*.62+x.height*.6)));
+if(more)go()},go=()=>{q||(q=requestAnimationFrame(frame))};
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);frame()}}
 </script>
 </body></html>
